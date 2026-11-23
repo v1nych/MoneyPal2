@@ -291,6 +291,7 @@
   border-radius: var(--radius);
   padding: 1rem 1.05rem;
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 
 .card h2,
@@ -340,12 +341,17 @@
   border: 1px solid var(--line);
   border-radius: 0.55rem;
   padding: 0.25rem 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .money-input input {
   border: 0;
   background: transparent;
   width: 7.5rem;
+  min-width: 0;
+  max-width: 100%;
   text-align: right;
   outline: none;
 }
@@ -353,14 +359,17 @@
 .money-prefix {
   color: var(--muted);
   font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .named-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 0.45rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 7.25rem) 1.75rem;
+  gap: 0.35rem;
   align-items: center;
   margin-bottom: 0.45rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .named-row input[type='text'] {
@@ -369,6 +378,17 @@
   background: transparent;
   padding: 0.35rem 0.1rem;
   outline: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.named-row .money-input {
+  width: 100%;
+}
+
+.named-row .money-input input {
+  width: 100%;
+  flex: 1 1 auto;
 }
 
 .icon-trash {
@@ -377,6 +397,12 @@
   color: var(--muted);
   padding: 0.25rem;
   border-radius: 0.4rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-grid;
+  place-items: center;
+  justify-self: end;
+  flex-shrink: 0;
 }
 
 .icon-trash:hover {
@@ -847,7 +873,7 @@
 
 @media (max-width: 640px) {
   .named-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .log-box {
